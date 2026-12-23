@@ -75,30 +75,24 @@
         <path class="leaf" d="M84 14C76 17 69 21 66 25C73 20 79 16 84 14Z"/>
         <path class="leaf" d="M84 14C92 17 99 21 102 25C95 20 89 16 84 14Z"/>
         <circle class="dot" cx="84" cy="14" r="1.15"/>
-      </svg>
-
-      <!-- Horaire affiché dans le calendrier : script.js → WEDDING.startLocal -->
-      <div class="hero__date rise rise-4">
-        <a class="savethedate" data-calendar href="mariage.ics" download="Mariage-Jawher-et-Farah.ics">
-          <time datetime="2027-06-18T18:00:00+01:00">Vendredi 18 juin 2027</time>
-          <span class="savethedate__hint">Ajouter cette date à votre calendrier&nbsp;↗</span>
-        </a>
-        <a class="cal-alt" data-google-calendar target="_blank" rel="noopener noreferrer" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mariage+de+Jawher+%26+Farah&amp;details=C%C3%A9l%C3%A9bration+du+mariage+de+Jawher+%26+Farah.&amp;location=Dar+Bouraoui+Carthage+%E2%80%93+Espace+Secret+Garden&amp;ctz=Africa%2FTunis&amp;dates=20270618T170000Z/20270618T220000Z">ou Google Agenda&nbsp;↗<span class="sr-only"> (s'ouvre dans un nouvel onglet)</span></a>
-      </div>
+      </svg>    
     </div>
   </header>
 
   <main>
-
     <section class="when" aria-labelledby="date-heading">
       <div class="wrap when__layout reveal">
         <div class="when__date">
+          <a class="savethedate" data-calendar href="mariage.ics" download="Mariage-Jawher-et-Farah.ics">
+            <p class="datelock__weekday">Vendredi</p>
           <h2 class="datelock" id="date-heading" aria-label="18 juin 2027">
             <span class="datelock__num">18</span>
             <span class="datelock__month">Juin</span>
             <span class="datelock__year">2027</span>
           </h2>
-          <p class="datelock__weekday">Vendredi</p>
+          <span class="savethedate__hint">Ajouter cette date à votre calendrier&nbsp;↗</span>
+        </a>
+         
         </div>
         <div class="when__count">
           <p class="sr-only" id="countdown-text">Compte à rebours jusqu'au 18 juin 2027.</p>
@@ -209,7 +203,9 @@
             
             With hope in our hearts,<br>
             
-            And so, we'll live by one promise: You'll Never Walk Alone.<br>
+            And so, we'll live by one promise:<br><br>
+
+            <em>You'll Never Walk Alone</em>
           </p>
         </blockquote>
       </div>
