@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#F7F4ED"/>
+  <rect x="28" y="28" width="1144" height="574" fill="none" stroke="#D8C5A5" stroke-width="2"/>
+  <rect x="50" y="50" width="1100" height="530" fill="none" stroke="#D8C5A5" stroke-opacity=".55" stroke-width="1"/>
+  <rect x="475" y="155" width="250" height="250" fill="none" stroke="#B49A70" stroke-width="3"/>
+  <text x="600" y="315" text-anchor="middle" dominant-baseline="middle"
+    font-family="Georgia, 'Times New Roman', serif" font-size="92" fill="#463C34"
+    letter-spacing="8">J&amp;F</text>
+  <text x="600" y="470" text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="34" fill="#7A6240">Jawher &amp; Farah</text>
+</svg>
