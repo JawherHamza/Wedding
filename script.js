@@ -244,10 +244,36 @@ function initReveal() {
 }
 // 1. Wax-seal envelope reveal
 const envelope = document.getElementById("envelope");
+const weddingMusic = document.getElementById("wedding-music");
+const musicToggle = document.getElementById("music-toggle");
+
+function updateMusicButton() {
+  if (!weddingMusic || !musicToggle) return;
+  const muted = weddingMusic.muted;
+  const label = musicToggle.querySelector(".music-toggle__label");
+  if (label) label.textContent = muted ? "Unmute" : "Mute";
+  musicToggle.setAttribute("aria-label", muted ? "Unmute music" : "Mute music");
+  musicToggle.setAttribute("aria-pressed", String(muted));
+}
+
 if (envelope) {
+  let isOpen = false;
   const openEnvelope = () => {
+    if (isOpen) return;
+    isOpen = true;
     envelope.classList.add("is-open");
     document.body.style.overflow = "";
+
+    if (weddingMusic) {
+      weddingMusic.play().catch(() => {
+        // Browsers can still block playback; the control retries on the next gesture.
+      });
+    }
+    if (musicToggle) {
+      musicToggle.hidden = false;
+      updateMusicButton();
+    }
+
     setTimeout(() => envelope.remove(), 1000);
   };
 
@@ -259,6 +285,17 @@ if (envelope) {
       openEnvelope();
     }
   });
+}
+
+if (weddingMusic && musicToggle) {
+  musicToggle.addEventListener("click", () => {
+    weddingMusic.muted = !weddingMusic.muted;
+    if (weddingMusic.paused) {
+      weddingMusic.play().catch(() => {});
+    }
+    updateMusicButton();
+  });
+  updateMusicButton();
 }
 
 // 2. Self-drawing SVG arch on scroll

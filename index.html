@@ -49,6 +49,15 @@
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
+  <audio id="wedding-music" src="wedding-version.mp3" preload="auto" loop></audio>
+  <button class="music-toggle" id="music-toggle" type="button" aria-label="Mute music" aria-pressed="false" hidden>
+    <svg class="music-toggle__icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 9.5v5h3.2l4.3 3.5V6L7.2 9.5H4Z"></path>
+      <path class="music-toggle__waves" d="M15 8.2c1.5 1.9 1.5 5.7 0 7.6M18 6c3 3.2 3 8.8 0 12"></path>
+      <path class="music-toggle__mute" d="M15.2 9l5.6 6M20.8 9l-5.6 6"></path>
+    </svg>
+    <span class="music-toggle__label">Mute</span>
+  </button>
   <div class="envelope-overlay" id="envelope" role="button" tabindex="0" aria-label="Open invitation">
     <div class="envelope">
       <div class="envelope__flap"></div>
