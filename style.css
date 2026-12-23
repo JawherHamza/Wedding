@@ -232,8 +232,10 @@ a:focus-visible,
   width: 3.45rem;
   height: 3.45rem;
   margin: 0 auto 1.35rem;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
   border: 1px solid var(--line);
   font-family: var(--serif);
   font-size: 0.95rem;
