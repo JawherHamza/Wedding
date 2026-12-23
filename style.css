@@ -72,6 +72,38 @@ body > * {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
 }
 
+.site-sparkles {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.site-sparkles i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--champagne);
+  box-shadow: 0 0 8px rgba(180, 154, 112, 0.7);
+  opacity: 0;
+  animation: ambientSparkle 8s ease-in-out infinite;
+}
+
+.site-sparkles i:nth-child(1) { left: 8%; top: 18%; animation-delay: 0s; }
+.site-sparkles i:nth-child(2) { left: 82%; top: 24%; animation-delay: 1.4s; }
+.site-sparkles i:nth-child(3) { left: 18%; top: 72%; animation-delay: 3.1s; }
+.site-sparkles i:nth-child(4) { left: 91%; top: 68%; animation-delay: 4.6s; }
+.site-sparkles i:nth-child(5) { left: 58%; top: 12%; animation-delay: 6.2s; }
+.site-sparkles i:nth-child(6) { left: 72%; top: 88%; animation-delay: 2.2s; }
+
+@keyframes ambientSparkle {
+  0%, 100% { opacity: 0; transform: scale(0.35) translateY(8px); }
+  45% { opacity: 0.65; transform: scale(1) translateY(-5px); }
+  55% { opacity: 0; transform: scale(0.5) translateY(-8px); }
+}
+
 .music-toggle {
   position: fixed;
   right: 1.25rem;
@@ -947,6 +979,11 @@ a:focus-visible,
     scroll-behavior: auto;
   }
 
+  .site-sparkles,
+  .envelope-sparkles {
+    display: none;
+  }
+
   .rise,
   .hero__frame {
     animation: none !important;
@@ -1085,6 +1122,55 @@ a:focus-visible,
   pointer-events: none;
 }
 
+.envelope-sparkles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.envelope-sparkles i {
+  --tx: 0px;
+  --ty: 0px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #d8c5a5;
+  box-shadow: 0 0 10px rgba(180, 154, 112, 0.85);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+}
+
+.envelope-sparkles i:nth-child(1) { --tx: -190px; --ty: -145px; }
+.envelope-sparkles i:nth-child(2) { --tx: -120px; --ty: -205px; }
+.envelope-sparkles i:nth-child(3) { --tx: -35px; --ty: -230px; }
+.envelope-sparkles i:nth-child(4) { --tx: 65px; --ty: -220px; }
+.envelope-sparkles i:nth-child(5) { --tx: 155px; --ty: -170px; }
+.envelope-sparkles i:nth-child(6) { --tx: 210px; --ty: -70px; }
+.envelope-sparkles i:nth-child(7) { --tx: 205px; --ty: 55px; }
+.envelope-sparkles i:nth-child(8) { --tx: 130px; --ty: 155px; }
+.envelope-sparkles i:nth-child(9) { --tx: 25px; --ty: 205px; }
+.envelope-sparkles i:nth-child(10) { --tx: -85px; --ty: 180px; }
+.envelope-sparkles i:nth-child(11) { --tx: -180px; --ty: 105px; }
+.envelope-sparkles i:nth-child(12) { --tx: -220px; --ty: 10px; }
+
+.envelope-overlay.is-open .envelope-sparkles i {
+  animation: envelopeSparkle 0.95s var(--ease) both;
+  animation-delay: calc(var(--spark-delay, 0) * 30ms);
+}
+
+.envelope-sparkles i:nth-child(2n) { --spark-delay: 1; }
+.envelope-sparkles i:nth-child(3n) { --spark-delay: 2; }
+
+@keyframes envelopeSparkle {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0); }
+  28% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.15) rotate(120deg); }
+}
+
 .envelope {
   position: relative;
   width: min(86vw, 360px);
@@ -1095,6 +1181,16 @@ a:focus-visible,
   display: grid;
   place-items: center;
   transition: transform 0.7s ease;
+  animation: envelopeFloat 4s ease-in-out infinite;
+}
+
+.envelope-overlay.is-open .envelope {
+  animation: none;
+}
+
+@keyframes envelopeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
 }
 
 .envelope__flap {
@@ -1135,6 +1231,22 @@ a:focus-visible,
   letter-spacing: 0.08em;
   font-style: italic;
   transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.envelope__seal::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(247, 244, 237, 0.32);
+  opacity: 0;
+  animation: sealShimmer 3.2s ease-in-out infinite;
+}
+
+@keyframes sealShimmer {
+  0%, 68%, 100% { opacity: 0; transform: scale(0.85); }
+  78% { opacity: 0.8; transform: scale(1.18); }
+  88% { opacity: 0; transform: scale(1.35); }
 }
 
 .envelope-overlay:hover .envelope__seal {
