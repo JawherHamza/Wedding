@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -49,6 +49,10 @@
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
+  <nav class="language-switcher" aria-label="Language">
+    <button type="button" data-lang="en" aria-label="English">EN</button>
+    <button type="button" data-lang="fr" aria-label="Français">FR</button>
+  </nav>
   <div class="wedding-confetti" id="wedding-confetti" aria-hidden="true"></div>
   <div class="dark-flash" id="dark-flash" aria-hidden="true"></div>
   <div class="site-sparkles" aria-hidden="true">
@@ -61,7 +65,7 @@
       <path class="music-toggle__waves" d="M15 8.2c1.5 1.9 1.5 5.7 0 7.6M18 6c3 3.2 3 8.8 0 12"></path>
       <path class="music-toggle__mute" d="M15.2 9l5.6 6M20.8 9l-5.6 6"></path>
     </svg>
-    <span class="music-toggle__label">Mute</span>
+    <span class="music-toggle__label" data-i18n="mute">Mute</span>
   </button>
   <div class="envelope-overlay" id="envelope" role="button" tabindex="0" aria-label="Open invitation">
     <div class="envelope-sparkles" aria-hidden="true">
@@ -73,7 +77,7 @@
         <span>J&amp;F</span>
       </div>
       <p class="envelope__welcome" id="envelope-welcome" hidden></p>
-      <p class="envelope__hint">Tap to open</p>
+      <p class="envelope__hint" data-i18n="open">Tap to open</p>
     </div>
   </div>
   <header class="hero">
@@ -82,10 +86,10 @@
       <p class="monogram rise rise-1" aria-hidden="true"><span>J</span><i>&amp;</i><span>F</span></p>
 
       <div class="kicker rise rise-1">
-        <div>two people</div>
-        <div>one date</div>
-        <div>one place</div>
-        <div>one promise</div>
+        <div data-i18n="kickerPeople">two people</div>
+        <div data-i18n="kickerDate">one date</div>
+        <div data-i18n="kickerPlace">one place</div>
+        <div data-i18n="kickerPromise">one promise</div>
       </div>
 
       <p class="personal-welcome" id="personal-welcome" hidden></p>
@@ -95,7 +99,7 @@
         <span class="name name--farah">Farah</span>
       </h1>
 
-      <p class="invite rise rise-3">have the pleasure of inviting you to celebrate their marriage</p>
+      <p class="invite rise rise-3" data-i18n="invite">have the pleasure of inviting you to celebrate their marriage</p>
 
       <svg class="ornament rise rise-3" viewBox="0 0 168 28" aria-hidden="true">
         <path class="stem" d="M2 14H66"/>
@@ -114,42 +118,20 @@
       <div class="wrap when__layout reveal">
         <div class="when__date">
           <a class="savethedate" data-calendar href="Jawher%20and%20Farah%20Mariage.ics" type="text/calendar">
-            <p class="datelock__weekday">Friday</p>
+            <p class="datelock__weekday" data-i18n="friday">Friday</p>
             <h2 class="datelock" id="date-heading" aria-label="18 juin 2027">
               <span class="datelock__num">18</span>
-              <span class="datelock__month">June</span>
+              <span class="datelock__month" data-i18n="june">June</span>
               <span class="datelock__year">2027</span>
             </h2>
-            <p class="datelock__meta">17:30 · Tunis time</p>
+            <p class="datelock__meta" data-i18n="time">17:30 · Tunis time</p>
             <span class="savethedate__hint">
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 8h14M7 3v3M17 3v3M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Z"/>
               </svg>
-              Add to calendar
+              <span data-i18n="addCalendar">Add to calendar</span>
             </span>
           </a> 
-        </div>
-        <div class="when__count">
-          <p class="sr-only" id="countdown-text">Countdown until June 18, 2027.</p>
-          <div class="countdown" id="countdown">
-            <div class="count">
-              <span class="count__num" data-unit="days">–</span>
-              <span class="count__label">Days</span>
-            </div>
-            <div class="count">
-              <span class="count__num" data-unit="hours">–</span>
-              <span class="count__label">Hours</span>
-            </div>
-            <div class="count">
-              <span class="count__num" data-unit="minutes">–</span>
-              <span class="count__label">Minutes</span>
-            </div>
-            <div class="count">
-              <span class="count__num" data-unit="seconds">–</span>
-              <span class="count__label">Seconds</span>
-            </div>
-          </div>
-          <p class="when__arrived" id="arrived" hidden>The day we've been waiting for has arrived.</p>
         </div>
       </div>
     </section>
@@ -161,7 +143,7 @@
             <div class="venue-copy">
               <h2 class="venue-name" id="venue-title">Secret Garden<br>Carthage</h2>
               <p class="venue-space">Dar Bouraoui</p>
-              <p class="venue-cta">Discover the place and the route<span class="sr-only"> Opens Google Maps in a new tab.</span></p>
+              <p class="venue-cta" data-i18n="venueCta">Discover the place and the route<span class="sr-only" data-i18n="mapsNewTab"> Opens Google Maps in a new tab.</span></p>
             </div>
             <svg class="garden" viewBox="0 0 300 440" fill="none" aria-hidden="true">
             <path d="M150 206 L120 404" stroke="#D8C5A5" stroke-width="1"/>
@@ -221,7 +203,7 @@
         </svg>
         <p class="vow__mark" aria-hidden="true">«</p>
         <blockquote>
-          <p>When we <span class="vow-trigger vow-walk">walk</span> through a <span class="vow-trigger vow-storm">storm</span>,<br>
+          <p id="vow-text">When we <span class="vow-trigger vow-walk">walk</span> through a <span class="vow-trigger vow-storm">storm</span>,<br>
             We hold our heads up high,<br>
             And we aren't afraid of the <span class="vow-trigger vow-dark">dark</span>.<br><br>
 
@@ -261,7 +243,7 @@
         Jawher <em>&amp;</em> Farah
       </button>
       <span class="reaction-note close__note" id="footer-note" role="status" hidden>Made with love—and a few too many cups of coffee.</span>
-      <p class="close__meta">June 18, 2027 · Carthage, Tunisia</p>
+      <p class="close__meta" data-i18n="closeMeta">June 18, 2027 · Carthage, Tunisia</p>
     </div>
   </footer>
 

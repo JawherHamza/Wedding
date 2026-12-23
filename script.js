@@ -16,20 +16,15 @@ const WEDDING = Object.freeze({
   icsFilename: "Jawher and Farah Mariage.ics"
 });
 
+const requestedInitialLanguage = new URLSearchParams(window.location.search).get("lang");
+let currentLanguage = ["en", "fr"].includes(requestedInitialLanguage) ? requestedInitialLanguage : "en";
+
 function parseWeddingDate(local) {
   const date = new Date(`${local}${WEDDING.utcOffset}`);
   if (Number.isNaN(date.getTime())) {
     throw new Error("Date de mariage invalide.");
   }
   return date;
-}
-
-function pad(value) {
-  return String(value).padStart(2, "0");
-}
-
-function toBasicLocal(local) {
-  return local.replace(/[-:]/g, "");
 }
 
 function toUtcStamp(date) {
@@ -54,17 +49,6 @@ function mapsUrl() {
   return `https://www.google.com/maps/search/?api=1&query=${query}`;
 }
 
-function plural(count, singular, pluralLabel) {
-  return `${count} ${count === 1 ? singular : pluralLabel}`;
-}
-
-function countdownSentence(days, hours, minutes) {
-  if (days + hours + minutes <= 0) {
-    return "Ce jour tant attendu est arrivé.";
-  }
-  return `Il reste ${plural(days, "jour", "jours")}, ${plural(hours, "heure", "heures")} et ${plural(minutes, "minute", "minutes")} avant le mariage.`;
-}
-
 function initCalendar() {
   const googleLink = document.querySelector("[data-google-calendar]");
   if (googleLink) {
@@ -79,70 +63,6 @@ function initCalendar() {
     venueLink.target = "_blank";
     venueLink.rel = "noopener noreferrer";
   }
-}
-
-function initCountdown() {
-  const root = document.getElementById("countdown");
-  const arrived = document.getElementById("arrived");
-  const summary = document.getElementById("countdown-text");
-  if (!root) return;
-
-  const units = {
-    days: root.querySelector('[data-unit="days"]'),
-    hours: root.querySelector('[data-unit="hours"]'),
-    minutes: root.querySelector('[data-unit="minutes"]'),
-    seconds: root.querySelector('[data-unit="seconds"]')
-  };
-
-  let timer = 0;
-  let lastKey = "";
-
-  const finish = (sentence) => {
-    window.clearInterval(timer);
-    root.hidden = true;
-    if (arrived) {
-      arrived.hidden = false;
-    }
-    if (summary) summary.textContent = sentence;
-  };
-
-  const tick = () => {
-    let start;
-    try {
-      start = parseWeddingDate(WEDDING.startLocal);
-    } catch (error) {
-      return;
-    }
-
-    let diff = start.getTime() - Date.now();
-    if (diff <= 0) {
-      finish("Ce jour tant attendu est arrivé.");
-      return;
-    }
-
-    const totalSeconds = Math.floor(diff / 1000);
-    const days = Math.floor(totalSeconds / 86400);
-    const hours = Math.floor((totalSeconds % 86400) / 3600);
-    const minutes = Math.floor((totalSeconds % 3600) / 60);
-    const seconds = totalSeconds % 60;
-
-    if (units.days) units.days.textContent = String(days);
-    if (units.hours) units.hours.textContent = pad(hours);
-    if (units.minutes) units.minutes.textContent = pad(minutes);
-    if (units.seconds) units.seconds.textContent = pad(seconds);
-
-    const key = `${days}-${hours}-${minutes}`;
-    if (summary && key !== lastKey) {
-      lastKey = key;
-      summary.textContent = countdownSentence(days, hours, minutes);
-    }
-  };
-
-  tick();
-  timer = window.setInterval(tick, 1000);
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) tick();
-  });
 }
 
 function initReveal() {
@@ -174,8 +94,14 @@ function updateMusicButton() {
   if (!weddingMusic || !musicToggle) return;
   const muted = weddingMusic.muted;
   const label = musicToggle.querySelector(".music-toggle__label");
-  if (label) label.textContent = muted ? "Unmute" : "Mute";
-  musicToggle.setAttribute("aria-label", muted ? "Unmute music" : "Mute music");
+  let copy = null;
+  try {
+    copy = translations[currentLanguage];
+  } catch (error) {
+    copy = null;
+  }
+  if (label) label.textContent = muted ? (copy?.unmute || "Unmute") : (copy?.mute || "Mute");
+  musicToggle.setAttribute("aria-label", muted ? (copy?.unmute || "Unmute") : (copy?.mute || "Mute"));
   musicToggle.setAttribute("aria-pressed", String(muted));
 }
 
@@ -246,52 +172,99 @@ if (venueSection && "IntersectionObserver" in window) {
   venueSection.classList.add("is-drawn");
 }
 initCalendar();
-initCountdown();
 initReveal();
+
+const translations = {
+  en: {
+    open: "Tap to open", mute: "Mute", unmute: "Unmute",
+    kickerPeople: "two people", kickerDate: "one date", kickerPlace: "one place", kickerPromise: "one promise",
+    invite: "have the pleasure of inviting you to celebrate their marriage",
+    friday: "Friday", june: "June", time: "17:30 · Tunis time", addCalendar: "Add to calendar",
+    venueCta: "Discover the place and the route",
+    closeMeta: "June 18, 2027 · Carthage, Tunisia", hey: "Hey", dear: "Dear"
+  },
+  fr: {
+    open: "Touchez pour ouvrir", mute: "Couper", unmute: "Rétablir",
+    kickerPeople: "deux personnes", kickerDate: "une date", kickerPlace: "un lieu", kickerPromise: "une promesse",
+    invite: "ont le plaisir de vous inviter à célébrer leur mariage",
+    friday: "Vendredi", june: "Juin", time: "17:30 · Heure de Tunis", addCalendar: "Ajouter au calendrier",
+    venueCta: "Découvrir le lieu et l’itinéraire",
+    closeMeta: "18 juin 2027 · Carthage, Tunisie", hey: "Salut", dear: "Cher/Chère"
+  },
+};
 
 const personalWelcome = document.getElementById("personal-welcome");
 const envelopeWelcome = document.getElementById("envelope-welcome");
-if (personalWelcome) {
+
+function makeWelcomeName(name) {
+  const wrapper = document.createElement("span");
+  wrapper.className = "welcome-name";
+  const first = document.createElement("span");
+  first.className = "welcome-name__first";
+  first.textContent = name.charAt(0);
+  wrapper.append(first, document.createTextNode(name.slice(1)));
+  return wrapper;
+}
+
+function updatePersonalWelcome() {
+  if (!personalWelcome) return;
   const params = new URLSearchParams(window.location.search);
   const guestNameInput = (params.get("to") || "").trim().slice(0, 40);
   const guestName = guestNameInput
-    ? guestNameInput.charAt(0).toLocaleUpperCase() + guestNameInput.slice(1)
+    ? guestNameInput.charAt(0).toLocaleUpperCase(currentLanguage) + guestNameInput.slice(1)
     : "";
+  const copy = translations[currentLanguage];
+  personalWelcome.classList.remove("is-revealed");
+  personalWelcome.hidden = !guestName;
+  personalWelcome.dataset.guestName = guestName || "";
+  personalWelcome.replaceChildren();
   if (guestName) {
-    personalWelcome.replaceChildren(document.createTextNode("Hey "));
-    const heroName = document.createElement("span");
-    heroName.className = "welcome-name";
-    const heroFirst = document.createElement("span");
-    heroFirst.className = "welcome-name__first";
-    heroFirst.textContent = guestName.charAt(0);
-    heroName.append(heroFirst, document.createTextNode(`${guestName.slice(1)}!`));
-    personalWelcome.appendChild(heroName);
-    personalWelcome.dataset.guestName = guestName;
-    personalWelcome.hidden = true;
-    personalWelcome.classList.remove("is-revealed");
-    if (envelopeWelcome) {
-      envelopeWelcome.replaceChildren(document.createTextNode("Dear "));
-      const envelopeName = document.createElement("span");
-      envelopeName.className = "welcome-name";
-      const envelopeFirst = document.createElement("span");
-      envelopeFirst.className = "welcome-name__first";
-      envelopeFirst.textContent = guestName.charAt(0);
-      envelopeName.append(envelopeFirst, document.createTextNode(guestName.slice(1)));
-      envelopeWelcome.appendChild(envelopeName);
-      envelopeWelcome.hidden = false;
-    }
-  } else {
-    personalWelcome.hidden = true;
-    if (envelopeWelcome) {
-      envelopeWelcome.hidden = true;
+    personalWelcome.append(document.createTextNode(`${copy.hey} `), makeWelcomeName(guestName), document.createTextNode("!"));
+  }
+
+  if (envelopeWelcome) {
+    envelopeWelcome.hidden = !guestName;
+    envelopeWelcome.replaceChildren();
+    if (guestName) {
+      envelopeWelcome.append(document.createTextNode(`${copy.dear} `), makeWelcomeName(guestName));
     }
   }
 }
 
+function applyLanguage(language) {
+  currentLanguage = ["en", "fr"].includes(language) ? language : "en";
+  const copy = translations[currentLanguage];
+  document.documentElement.lang = currentLanguage;
+  document.documentElement.dir = "ltr";
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    const key = element.dataset.i18n;
+    if (copy[key]) element.textContent = copy[key];
+  });
+  document.querySelectorAll(".language-switcher [data-lang]").forEach((button) => {
+    button.classList.toggle("is-active", button.dataset.lang === currentLanguage);
+  });
+  updatePersonalWelcome();
+  updateMusicButton();
+  setupReveal("quote-reaction", "quote-note");
+}
+
+document.querySelectorAll(".language-switcher [data-lang]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("lang", button.dataset.lang);
+    window.history.replaceState({}, "", url);
+    applyLanguage(button.dataset.lang);
+  });
+});
+
+const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
+applyLanguage(requestedLanguage || "en");
+
 function setupReveal(buttonId, noteId) {
   const button = document.getElementById(buttonId);
   const note = document.getElementById(noteId);
-  if (!button || !note) return;
+  if (!button || !note || button.dataset.bound === "true") return;
+  button.dataset.bound = "true";
 
   button.addEventListener("click", () => {
     const isOpen = button.getAttribute("aria-expanded") === "true";
@@ -313,8 +286,8 @@ if (gardenButterfly && gardenButterflyNote) {
   });
 }
 
-document.querySelectorAll(".vow-trigger").forEach((trigger) => {
-  trigger.addEventListener("click", () => {
+function handleVowTrigger(event) {
+    const trigger = event.currentTarget;
     trigger.classList.remove("is-active");
     void trigger.offsetWidth;
     trigger.classList.add("is-active");
@@ -338,8 +311,16 @@ document.querySelectorAll(".vow-trigger").forEach((trigger) => {
         trigger.textContent = original;
       }, 550);
     }
+}
+
+function bindVowTriggers() {
+  document.querySelectorAll(".vow-trigger").forEach((trigger) => {
+    if (trigger.dataset.bound === "true") return;
+    trigger.dataset.bound = "true";
+    trigger.addEventListener("click", handleVowTrigger);
   });
-});
+}
+bindVowTriggers();
 
 const today = new Date();
 if (today.getFullYear() === 2027 && today.getMonth() === 5 && today.getDate() === 18) {
