@@ -181,6 +181,11 @@ const translations = {
     invite: "have the pleasure of inviting you to celebrate their marriage",
     friday: "Friday", june: "June", time: "17:30 · Tunis time", addCalendar: "Add to calendar",
     venueCta: "Discover the place and the route",
+    notesEyebrow: "Good to know", notesTitle: "No royal decree here.", notesIntro: "Tap these—because invitations love to make rules.",
+    dressCode: "Dress code", dressAnswer: "There isn’t one. Wear whatever you feel like.",
+    colorsRule: "Approved colors", colorsAnswer: "All of them. Yes, even the one you were warned about.",
+    danceRule: "Dance moves", danceAnswer: "No choreography. Just bring questionable rhythm and commit to it.",
+    kidsRule: "Kids",
     closeMeta: "June 18, 2027 · Carthage, Tunisia", hey: "Hey", dear: "Dear"
   },
   fr: {
@@ -189,6 +194,11 @@ const translations = {
     invite: "ont le plaisir de vous inviter à célébrer leur mariage",
     friday: "Vendredi", june: "Juin", time: "17:30 · Heure de Tunis", addCalendar: "Ajouter au calendrier",
     venueCta: "Découvrir le lieu et l’itinéraire",
+    notesEyebrow: "Bon à savoir", notesTitle: "Aucun décret royal.", notesIntro: "Touchez—les invitations aiment bien imposer des règles.",
+    dressCode: "Code vestimentaire", dressAnswer: "Il n’y en a pas. Portez ce qui vous plaît.",
+    colorsRule: "Couleurs autorisées", colorsAnswer: "Toutes. Oui, même celle qu’on vous avait déconseillée.",
+    danceRule: "Danse", danceAnswer: "Pas de chorégraphie. Apportez juste un rythme douteux et assumez.",
+    kidsRule: "Enfants",
     closeMeta: "18 juin 2027 · Carthage, Tunisie", hey: "Salut", dear: "Cher/Chère"
   },
 };
@@ -275,6 +285,16 @@ function setupReveal(buttonId, noteId) {
 
 setupReveal("quote-reaction", "quote-note");
 setupReveal("footer-signature", "footer-note");
+
+document.querySelectorAll(".guest-rule button").forEach((button) => {
+  const answer = document.getElementById(button.getAttribute("aria-controls"));
+  if (!answer) return;
+  button.addEventListener("click", () => {
+    const isOpen = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!isOpen));
+    answer.hidden = isOpen;
+  });
+});
 
 const gardenButterfly = document.getElementById("garden-butterfly");
 const gardenButterflyNote = document.getElementById("garden-butterfly-note");
