@@ -797,27 +797,27 @@ a:focus-visible,
   }
 
   .when__layout {
-    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    grid-template-columns: 1fr;
     align-items: center;
-    justify-items: stretch;
-    gap: 2rem 3.5rem;
+    justify-items: center;
+    gap: 3.25rem;
   }
 
   .when__date {
-    text-align: left;
+    text-align: center;
   }
 
   .savethedate {
-    align-items: flex-start;
+    align-items: center;
   }
 
   .datelock {
-    margin-inline: 0;
+    margin-inline: auto;
   }
 
   .when__count {
-    border-left: 1px solid var(--line);
-    padding-left: clamp(1.4rem, 3vw, 3rem);
+    border-left: 0;
+    padding-left: 0;
   }
 
   .countdown {
