@@ -116,8 +116,14 @@
         <path class="leaf" d="M84 14C76 17 69 21 66 25C73 20 79 16 84 14Z"/>
         <path class="leaf" d="M84 14C92 17 99 21 102 25C95 20 89 16 84 14Z"/>
         <circle class="dot" cx="84" cy="14" r="1.15"/>
-      </svg>    
+      </svg>
     </div>
+    <a class="scroll-cue" href="#date-heading" aria-label="Scroll to continue">
+      <span data-i18n="scrollHint">Scroll to continue</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 4v15M6.5 13.5 12 19l5.5-5.5"/>
+      </svg>
+    </a>
   </header>
 
   <main>
@@ -237,40 +243,6 @@
       </div>
     </section>
 
-     <section class="guest-notes" aria-labelledby="guest-notes-title">
-      <div class="wrap guest-notes__inner reveal">
-        <p class="guest-notes__eyebrow" data-i18n="notesEyebrow">Good to know</p>
-        <h2 id="guest-notes-title" data-i18n="notesTitle">No royal decree here.</h2>
-        <div class="guest-notes__grid">
-          <article class="guest-rule">
-            <button type="button" aria-expanded="false" aria-controls="dress-answer">
-              <span data-i18n="dressCode">Dress code</span><b aria-hidden="true">+</b>
-            </button>
-            <p id="dress-answer" hidden data-i18n="dressAnswer">There isn’t one. Wear whatever you feel like.</p>
-          </article>
-          <article class="guest-rule">
-            <button type="button" aria-expanded="false" aria-controls="colors-answer">
-              <span data-i18n="colorsRule">Approved colors</span><b aria-hidden="true">+</b>
-            </button>
-            <p id="colors-answer" hidden data-i18n="colorsAnswer">All of them. Yes, even the one you were warned about.</p>
-          </article>
-          <article class="guest-rule">
-            <button type="button" aria-expanded="false" aria-controls="dance-answer">
-              <span data-i18n="danceRule">Dance moves</span><b aria-hidden="true">+</b>
-            </button>
-            <p id="dance-answer" hidden data-i18n="danceAnswer">No choreography. Just bring questionable rhythm and commit to it.</p>
-          </article>
-          <article class="guest-rule">
-            <button type="button" aria-expanded="false" aria-controls="kids-answer">
-              <span data-i18n="kidsRule">Kids</span><b aria-hidden="true">+</b>
-            </button>
-            <div id="kids-answer" class="guest-rule__gif" hidden>
-              <img src="https://media.giphy.com/media/LSmULmByAQHQs/giphy.gif" alt="Darth Vader saying no" loading="lazy">
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="close">
