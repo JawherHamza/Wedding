@@ -231,22 +231,31 @@
       <div class="wrap guest-notes__inner reveal">
         <p class="guest-notes__eyebrow" data-i18n="notesEyebrow">Good to know</p>
         <h2 id="guest-notes-title" data-i18n="notesTitle">No royal decree here.</h2>
+        <p class="guest-notes__intro" data-i18n="notesIntro">Tap these</p>
         <div class="guest-notes__grid">
           <article class="guest-rule">
-            <h3 data-i18n="dressCode">Dress code</h3>
-            <p id="dress-answer" data-i18n="dressAnswer">There isn’t one. Wear whatever you feel like.</p>
+            <button type="button" aria-expanded="false" aria-controls="dress-answer">
+              <span data-i18n="dressCode">Dress code</span><b aria-hidden="true">+</b>
+            </button>
+            <p id="dress-answer" hidden data-i18n="dressAnswer">There isn’t one. Wear whatever you feel like.</p>
           </article>
           <article class="guest-rule">
-            <h3 data-i18n="colorsRule">Approved colors</h3>
-            <p id="colors-answer" data-i18n="colorsAnswer">All of them. Yes, even the one you were warned about.</p>
+            <button type="button" aria-expanded="false" aria-controls="colors-answer">
+              <span data-i18n="colorsRule">Approved colors</span><b aria-hidden="true">+</b>
+            </button>
+            <p id="colors-answer" hidden data-i18n="colorsAnswer">All of them. Yes, even the one you were warned about.</p>
           </article>
           <article class="guest-rule">
-            <h3 data-i18n="danceRule">Dance moves</h3>
-            <p id="dance-answer" data-i18n="danceAnswer">No choreography. Just bring questionable rhythm and commit to it.</p>
+            <button type="button" aria-expanded="false" aria-controls="dance-answer">
+              <span data-i18n="danceRule">Dance moves</span><b aria-hidden="true">+</b>
+            </button>
+            <p id="dance-answer" hidden data-i18n="danceAnswer">No choreography. Just bring questionable rhythm and commit to it.</p>
           </article>
           <article class="guest-rule">
-            <h3 data-i18n="kidsRule">Kids</h3>
-            <div id="kids-answer" class="guest-rule__gif">
+            <button type="button" aria-expanded="false" aria-controls="kids-answer">
+              <span data-i18n="kidsRule">Kids</span><b aria-hidden="true">+</b>
+            </button>
+            <div id="kids-answer" class="guest-rule__gif" hidden>
               <img src="https://media.giphy.com/media/LSmULmByAQHQs/giphy.gif" alt="Darth Vader saying no" loading="lazy">
             </div>
           </article>
