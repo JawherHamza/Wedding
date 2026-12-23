@@ -28,55 +28,12 @@ function pad(value) {
   return String(value).padStart(2, "0");
 }
 
-function icsEscape(value) {
-  return String(value)
-    .replace(/\\/g, "\\\\")
-    .replace(/\r\n|\n|\r/g, "\\n")
-    .replace(/,/g, "\\,")
-    .replace(/;/g, "\\;");
-}
-
 function toBasicLocal(local) {
   return local.replace(/[-:]/g, "");
 }
 
 function toUtcStamp(date) {
   return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
-}
-
-function buildIcs() {
-  const offset = WEDDING.utcOffset.replace(":", "");
-  const uid = `mariage-jawher-farah-${toBasicLocal(WEDDING.startLocal)}@invitation`;
-  const lines = [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//Jawher et Farah//Invitation de mariage//FR",
-    "CALSCALE:GREGORIAN",
-    "METHOD:PUBLISH",
-    "BEGIN:VTIMEZONE",
-    `TZID:${WEDDING.timeZone}`,
-    `X-LIC-LOCATION:${WEDDING.timeZone}`,
-    "BEGIN:STANDARD",
-    `TZOFFSETFROM:${offset}`,
-    `TZOFFSETTO:${offset}`,
-    "TZNAME:CET",
-    "DTSTART:19700101T000000",
-    "END:STANDARD",
-    "END:VTIMEZONE",
-    "BEGIN:VEVENT",
-    `UID:${uid}`,
-    `DTSTAMP:${toUtcStamp(new Date())}`,
-    `DTSTART;TZID=${WEDDING.timeZone}:${toBasicLocal(WEDDING.startLocal)}`,
-    `DTEND;TZID=${WEDDING.timeZone}:${toBasicLocal(WEDDING.endLocal)}`,
-    `SUMMARY:${icsEscape(WEDDING.title)}`,
-    `LOCATION:${icsEscape(WEDDING.venue)}`,
-    `DESCRIPTION:${icsEscape(WEDDING.description)}`,
-    "STATUS:CONFIRMED",
-    "SEQUENCE:0",
-    "END:VEVENT",
-    "END:VCALENDAR"
-  ];
-  return `${lines.join("\r\n")}\r\n`;
 }
 
 function googleCalendarUrl() {
@@ -108,41 +65,7 @@ function countdownSentence(days, hours, minutes) {
   return `Il reste ${plural(days, "jour", "jours")}, ${plural(hours, "heure", "heures")} et ${plural(minutes, "minute", "minutes")} avant le mariage.`;
 }
 
-function downloadIcs(filename, content) {
-  const blob = new Blob([content], { type: "text/calendar;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const ios = /iPad|iPhone|iPod/.test(navigator.userAgent)
-    || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-
-  if (ios) {
-    window.location.assign(url);
-    return;
-  }
-
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  link.rel = "noopener";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 2500);
-}
-
 function initCalendar() {
-  const saveLink = document.querySelector("[data-calendar]");
-  if (saveLink) {
-    saveLink.addEventListener("click", (event) => {
-      try {
-        const ics = buildIcs();
-        event.preventDefault();
-        downloadIcs(WEDDING.icsFilename, ics);
-      } catch (error) {
-        /* Le lien statique mariage.ics reste disponible. */
-      }
-    });
-  }
-
   const googleLink = document.querySelector("[data-google-calendar]");
   if (googleLink) {
     googleLink.href = googleCalendarUrl();
