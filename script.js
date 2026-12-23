@@ -242,7 +242,43 @@ function initReveal() {
 
   items.forEach((item) => observer.observe(item));
 }
+// 1. Wax-seal envelope reveal
+const envelope = document.getElementById("envelope");
+if (envelope) {
+  const openEnvelope = () => {
+    envelope.classList.add("is-open");
+    document.body.style.overflow = "";
+    setTimeout(() => envelope.remove(), 1000);
+  };
 
+  document.body.style.overflow = "hidden";
+  envelope.addEventListener("click", openEnvelope);
+  envelope.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openEnvelope();
+    }
+  });
+}
+
+// 2. Self-drawing SVG arch on scroll
+const venueSection = document.querySelector(".venue");
+if (venueSection && "IntersectionObserver" in window) {
+  const archObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-drawn");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.25 }
+  );
+  archObserver.observe(venueSection);
+} else if (venueSection) {
+  venueSection.classList.add("is-drawn");
+}
 initCalendar();
 initCountdown();
 initReveal();
