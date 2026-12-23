@@ -196,6 +196,12 @@ if (envelope) {
       musicToggle.hidden = false;
       updateMusicButton();
     }
+    if (personalWelcome && personalWelcome.dataset.guestName) {
+      window.setTimeout(() => {
+        personalWelcome.hidden = false;
+        requestAnimationFrame(() => personalWelcome.classList.add("is-revealed"));
+      }, 180);
+    }
 
     setTimeout(() => envelope.remove(), 1000);
   };
@@ -242,6 +248,45 @@ if (venueSection && "IntersectionObserver" in window) {
 initCalendar();
 initCountdown();
 initReveal();
+
+const personalWelcome = document.getElementById("personal-welcome");
+const envelopeWelcome = document.getElementById("envelope-welcome");
+if (personalWelcome) {
+  const params = new URLSearchParams(window.location.search);
+  const guestNameInput = (params.get("to") || "").trim().slice(0, 40);
+  const guestName = guestNameInput
+    ? guestNameInput.charAt(0).toLocaleUpperCase() + guestNameInput.slice(1)
+    : "";
+  if (guestName) {
+    personalWelcome.replaceChildren(document.createTextNode("Hey "));
+    const heroName = document.createElement("span");
+    heroName.className = "welcome-name";
+    const heroFirst = document.createElement("span");
+    heroFirst.className = "welcome-name__first";
+    heroFirst.textContent = guestName.charAt(0);
+    heroName.append(heroFirst, document.createTextNode(`${guestName.slice(1)}!`));
+    personalWelcome.appendChild(heroName);
+    personalWelcome.dataset.guestName = guestName;
+    personalWelcome.hidden = true;
+    personalWelcome.classList.remove("is-revealed");
+    if (envelopeWelcome) {
+      envelopeWelcome.replaceChildren(document.createTextNode("Dear "));
+      const envelopeName = document.createElement("span");
+      envelopeName.className = "welcome-name";
+      const envelopeFirst = document.createElement("span");
+      envelopeFirst.className = "welcome-name__first";
+      envelopeFirst.textContent = guestName.charAt(0);
+      envelopeName.append(envelopeFirst, document.createTextNode(guestName.slice(1)));
+      envelopeWelcome.appendChild(envelopeName);
+      envelopeWelcome.hidden = false;
+    }
+  } else {
+    personalWelcome.hidden = true;
+    if (envelopeWelcome) {
+      envelopeWelcome.hidden = true;
+    }
+  }
+}
 
 function setupReveal(buttonId, noteId) {
   const button = document.getElementById(buttonId);

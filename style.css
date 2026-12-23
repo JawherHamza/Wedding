@@ -282,6 +282,51 @@ a:focus-visible,
   color: var(--gold-deep);
 }
 
+.personal-welcome {
+  margin: -0.15rem auto 0.85rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.18rem, 2.2vw, 1.45rem);
+  line-height: 1.2;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+.personal-welcome.is-revealed {
+  animation: welcomeReveal 0.85s var(--ease) both;
+}
+
+.welcome-name__first {
+  display: inline-block;
+  color: var(--gold-deep);
+  text-shadow: 0 0 0 rgba(180, 154, 112, 0);
+  animation: welcomeFirstLetter 1.6s ease 0.45s 1 both;
+}
+
+@keyframes welcomeReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes welcomeFirstLetter {
+  0%, 100% {
+    text-shadow: 0 0 0 rgba(180, 154, 112, 0);
+  }
+  35% {
+    transform: scale(1.22);
+    text-shadow: 0 0 12px rgba(180, 154, 112, 0.85);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+
 .kicker {
   display: flex;
   align-items: center;
@@ -1128,6 +1173,11 @@ a:focus-visible,
     scroll-behavior: auto;
   }
 
+  .personal-welcome.is-revealed,
+  .welcome-name__first {
+    animation: none !important;
+  }
+
   .site-sparkles,
   .envelope-sparkles {
     display: none;
@@ -1415,6 +1465,22 @@ a:focus-visible,
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: #858675;
+}
+
+.envelope__welcome {
+  position: absolute;
+  top: 1.15rem;
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  transform: translateX(-50%);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.05rem, 4vw, 1.35rem);
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink-soft);
 }
 
 .garden path {
