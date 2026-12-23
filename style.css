@@ -647,6 +647,17 @@ a:focus-visible,
   text-wrap: balance;
 }
 
+.vow blockquote em {
+  display: inline-block;
+  color: var(--gold-deep);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1.42em;
+  line-height: 1.05;
+  letter-spacing: 0.035em;
+  margin-top: 0.35em;
+}
+
 /* ---------- Close ---------- */
 
 .close {
