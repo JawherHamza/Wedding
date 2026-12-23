@@ -325,6 +325,15 @@ a:focus-visible,
   font-size: clamp(3.1rem, 8.5vw, 6.2rem);
   line-height: 0.84;
   letter-spacing: -0.03em;
+  transition: transform 0.45s var(--ease);
+}
+
+.names:has(.name--jawher:hover) .name--farah {
+  transform: translateX(-0.12em);
+}
+
+.names:has(.name--farah:hover) .name--jawher {
+  transform: translateX(0.12em);
 }
 
 .amp {
@@ -587,6 +596,59 @@ a:focus-visible,
   padding-bottom: clamp(4.75rem, 10vw, 8rem);
 }
 
+.venue-art {
+  position: relative;
+}
+
+.garden-butterfly {
+  position: absolute;
+  top: 29%;
+  right: 20%;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  filter: grayscale(1);
+  animation: butterflyFloat 3.2s ease-in-out infinite;
+}
+
+.garden-butterfly span {
+  display: block;
+  font-size: 1.15rem;
+  transition: transform 0.35s var(--ease);
+}
+
+.garden-butterfly:hover span,
+.garden-butterfly:focus-visible span {
+  transform: scale(1.18) rotate(-8deg);
+}
+
+.garden-butterfly-note {
+  position: absolute;
+  top: 37%;
+  right: 8%;
+  z-index: 4;
+  width: 190px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  background: rgba(247, 244, 237, 0.96);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(70, 60, 52, 0.12);
+  animation: revealNote 0.35s var(--ease) both;
+}
+
+@keyframes butterflyFloat {
+  0%, 100% { transform: translate(0, 0) rotate(-4deg); }
+  50% { transform: translate(5px, -8px) rotate(5deg); }
+}
+
 .venue-card {
   display: flex;
   flex-direction: column;
@@ -695,6 +757,93 @@ a:focus-visible,
   font-size: clamp(1.58rem, 3.15vw, 2.35rem);
   line-height: 1.38;
   text-wrap: balance;
+}
+
+.vow-trigger {
+  position: relative;
+  cursor: pointer;
+  border-radius: 0.15em;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.vow-storm.is-active {
+  color: var(--gold-deep);
+  text-shadow: 0 0 12px rgba(180, 154, 112, 0.45);
+}
+
+.vow-storm.is-active::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  top: 95%;
+  width: 80%;
+  height: 18px;
+  background: repeating-linear-gradient(105deg, transparent 0 5px, rgba(90, 78, 69, 0.55) 5px 6px, transparent 6px 9px);
+  animation: tinyRain 0.55s linear 2;
+  pointer-events: none;
+}
+
+.vow-dark.is-active {
+  animation: darkWord 0.2s ease;
+}
+
+.vow-golden.is-active {
+  color: #9b7440;
+  text-shadow: 0 0 18px rgba(216, 197, 165, 0.95);
+  animation: goldenGlow 0.8s ease;
+}
+
+@keyframes tinyRain {
+  from { transform: translateY(-6px); opacity: 0; }
+  30% { opacity: 1; }
+  to { transform: translateY(8px); opacity: 0; }
+}
+
+@keyframes darkWord {
+  50% { color: #000; text-shadow: 0 0 2px #000; }
+}
+
+@keyframes goldenGlow {
+  50% { background: rgba(216, 197, 165, 0.35); }
+}
+
+.dark-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dark-flash.is-active {
+  animation: darkFlash 0.2s ease;
+}
+
+@keyframes darkFlash {
+  0%, 100% { opacity: 0; }
+  35%, 65% { opacity: 0.72; }
+}
+
+.wedding-confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.wedding-confetti i {
+  position: absolute;
+  top: -12px;
+  width: 7px;
+  height: 11px;
+  background: var(--champagne);
+  animation: confettiFall 2.8s ease-in both;
+}
+
+@keyframes confettiFall {
+  to { transform: translateY(105vh) rotate(540deg); opacity: 0.15; }
 }
 
 .vow blockquote em {

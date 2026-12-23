@@ -257,3 +257,58 @@ function setupReveal(buttonId, noteId) {
 
 setupReveal("quote-reaction", "quote-note");
 setupReveal("footer-signature", "footer-note");
+
+const gardenButterfly = document.getElementById("garden-butterfly");
+const gardenButterflyNote = document.getElementById("garden-butterfly-note");
+if (gardenButterfly && gardenButterflyNote) {
+  gardenButterfly.addEventListener("click", () => {
+    const isOpen = gardenButterfly.getAttribute("aria-expanded") === "true";
+    gardenButterfly.setAttribute("aria-expanded", String(!isOpen));
+    gardenButterflyNote.hidden = isOpen;
+  });
+}
+
+document.querySelectorAll(".vow-trigger").forEach((trigger) => {
+  trigger.addEventListener("click", () => {
+    trigger.classList.remove("is-active");
+    void trigger.offsetWidth;
+    trigger.classList.add("is-active");
+    window.setTimeout(() => trigger.classList.remove("is-active"), 1100);
+
+    if (trigger.classList.contains("vow-dark")) {
+      const flash = document.getElementById("dark-flash");
+      if (flash) {
+        flash.classList.remove("is-active");
+        void flash.offsetWidth;
+        flash.classList.add("is-active");
+        window.setTimeout(() => flash.classList.remove("is-active"), 220);
+      }
+    }
+
+    if (trigger.classList.contains("vow-walk")) {
+      const original = trigger.textContent;
+      const shuffled = original === "walk" ? "wlak" : original;
+      trigger.textContent = shuffled;
+      window.setTimeout(() => {
+        trigger.textContent = original;
+      }, 550);
+    }
+  });
+});
+
+const today = new Date();
+if (today.getFullYear() === 2027 && today.getMonth() === 5 && today.getDate() === 18) {
+  const closeMeta = document.querySelector(".close__meta");
+  if (closeMeta) closeMeta.textContent = "Today is the day.";
+
+  const confetti = document.getElementById("wedding-confetti");
+  if (confetti) {
+    for (let i = 0; i < 45; i += 1) {
+      const piece = document.createElement("i");
+      piece.style.left = `${Math.random() * 100}%`;
+      piece.style.animationDelay = `${Math.random() * 1.2}s`;
+      piece.style.transform = `rotate(${Math.random() * 180}deg)`;
+      confetti.appendChild(piece);
+    }
+  }
+}

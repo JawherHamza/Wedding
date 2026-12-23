@@ -49,6 +49,8 @@
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
+  <div class="wedding-confetti" id="wedding-confetti" aria-hidden="true"></div>
+  <div class="dark-flash" id="dark-flash" aria-hidden="true"></div>
   <div class="site-sparkles" aria-hidden="true">
     <i></i><i></i><i></i><i></i><i></i><i></i>
   </div>
@@ -86,9 +88,9 @@
       </div>
 
       <h1 class="names rise rise-2">
-        <span class="name">Jawher</span>
+        <span class="name name--jawher">Jawher</span>
         <span class="amp">&amp;</span>
-        <span class="name">Farah</span>
+        <span class="name name--farah">Farah</span>
       </h1>
 
       <p class="invite rise rise-3">have the pleasure of inviting you to celebrate their marriage</p>
@@ -146,13 +148,14 @@
 
     <section class="venue" aria-labelledby="venue-title">
       <div class="wrap reveal">
-        <a class="venue-card" id="venue-link" data-maps target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Dar+Bouraoui+Carthage+Espace+Secret+Garden+Tunisia">
-          <div class="venue-copy">
-            <h2 class="venue-name" id="venue-title">Secret Garden<br>Carthage</h2>
-            <p class="venue-space">Dar Bouraoui</p>
-            <p class="venue-cta">Discover the place and the route<span class="sr-only"> Opens Google Maps in a new tab.</span></p>
-          </div>
-          <svg class="garden" viewBox="0 0 300 440" fill="none" aria-hidden="true">
+        <div class="venue-art">
+          <a class="venue-card" id="venue-link" data-maps target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=Dar+Bouraoui+Carthage+Espace+Secret+Garden+Tunisia">
+            <div class="venue-copy">
+              <h2 class="venue-name" id="venue-title">Secret Garden<br>Carthage</h2>
+              <p class="venue-space">Dar Bouraoui</p>
+              <p class="venue-cta">Discover the place and the route<span class="sr-only"> Opens Google Maps in a new tab.</span></p>
+            </div>
+            <svg class="garden" viewBox="0 0 300 440" fill="none" aria-hidden="true">
             <path d="M150 206 L120 404" stroke="#D8C5A5" stroke-width="1"/>
             <path d="M150 206 L180 404" stroke="#D8C5A5" stroke-width="1"/>
             <path d="M26 404 H274" stroke="#B49A70" stroke-width="1"/>
@@ -187,8 +190,13 @@
                 <path d="M2 0H26"/>
               </g>
             </g>
-          </svg>
-        </a>
+            </svg>
+          </a>
+          <button class="garden-butterfly" id="garden-butterfly" type="button" aria-expanded="false" aria-controls="garden-butterfly-note" aria-label="A tiny garden guest">
+            <span aria-hidden="true">🦋</span>
+          </button>
+          <span class="garden-butterfly-note" id="garden-butterfly-note" role="status" hidden>The only guest who RSVP’d immediately.</span>
+        </div>
       </div>
     </section>
 
@@ -205,19 +213,19 @@
         </svg>
         <p class="vow__mark" aria-hidden="true">«</p>
         <blockquote>
-          <p>When we walk through a storm,<br>
+          <p>When we <span class="vow-trigger vow-walk">walk</span> through a <span class="vow-trigger vow-storm">storm</span>,<br>
             We hold our heads up high,<br>
-            And we aren't afraid of the dark.<br><br>
+            And we aren't afraid of the <span class="vow-trigger vow-dark">dark</span>.<br><br>
 
-            At the end of a storm,<br>
-            There's a golden sky,<br>
+            At the end of a <span class="vow-trigger vow-storm">storm</span>,<br>
+            There's a <span class="vow-trigger vow-golden">golden sky</span>,<br>
             And the sweet silver song of a lark.<br><br>
 
-            We walk on through the wind,<br>
-            We walk on through the rain,<br>
+            We <span class="vow-trigger vow-walk">walk</span> on through the wind,<br>
+            We <span class="vow-trigger vow-walk">walk</span> on through the rain,<br>
             Though our dreams be tossed and blown.<br><br>
 
-            We walk on, walk on,<br>
+            We <span class="vow-trigger vow-walk">walk</span> on, <span class="vow-trigger vow-walk">walk</span> on,<br>
             With hope in our hearts,<br>
             And<br>
             <button class="quote-reaction" id="quote-reaction" type="button" aria-expanded="false" aria-controls="quote-note">
