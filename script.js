@@ -93,14 +93,12 @@ const musicToggle = document.getElementById("music-toggle");
 function updateMusicButton() {
   if (!weddingMusic || !musicToggle) return;
   const muted = weddingMusic.muted;
-  const label = musicToggle.querySelector(".music-toggle__label");
   let copy = null;
   try {
     copy = translations[currentLanguage];
   } catch (error) {
     copy = null;
   }
-  if (label) label.textContent = muted ? (copy?.unmute || "Unmute") : (copy?.mute || "Mute");
   musicToggle.setAttribute("aria-label", muted ? (copy?.unmute || "Unmute") : (copy?.mute || "Mute"));
   musicToggle.setAttribute("aria-pressed", String(muted));
 }
