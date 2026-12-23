@@ -13,7 +13,7 @@ const WEDDING = Object.freeze({
   endLocal: "2027-06-18T23:00:00",
   timeZone: "Africa/Tunis",
   utcOffset: "+01:00",
-  icsFilename: "Mariage-Jawher-et-Farah.ics"
+  icsFilename: "Jawher and Farah Mariage.ics"
 });
 
 function parseWeddingDate(local) {
