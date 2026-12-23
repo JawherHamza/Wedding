@@ -208,13 +208,26 @@ function makeWelcomeName(name) {
   return wrapper;
 }
 
+function capitalizeName(name) {
+  return name
+    .trim()
+    .toLocaleLowerCase(currentLanguage)
+    .replace(/(^|[\s'-])([a-z\u00c0-\u024f])/g, (match) => match.toLocaleUpperCase(currentLanguage));
+}
+
+function getInvitationGuestName(params) {
+  const names = (params.get("to") || "")
+    .split(",")
+    .map((name) => name.trim())
+    .filter(Boolean)
+    .map(capitalizeName);
+  return names.join(" & ").slice(0, 80);
+}
+
 function updatePersonalWelcome() {
   if (!personalWelcome) return;
   const params = new URLSearchParams(window.location.search);
-  const guestNameInput = (params.get("to") || "").trim().slice(0, 40);
-  const guestName = guestNameInput
-    ? guestNameInput.charAt(0).toLocaleUpperCase(currentLanguage) + guestNameInput.slice(1)
-    : "";
+  const guestName = getInvitationGuestName(params);
   const copy = translations[currentLanguage];
   personalWelcome.classList.remove("is-revealed");
   personalWelcome.hidden = !guestName;
