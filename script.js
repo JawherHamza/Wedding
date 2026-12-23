@@ -10,7 +10,7 @@ const WEDDING = Object.freeze({
   venue: "Dar Bouraou Carthage – Espace Secret Garden",
   mapsQuery: "Dar Bouraou Carthage Espace Secret Garden Tunisia",
   startLocal: "2027-06-18T17:30:00",
-  endLocal: "2027-06-18T23:00:00",
+  endLocal: "2027-06-18T20:30:00",
   timeZone: "Africa/Tunis",
   utcOffset: "+01:00",
   icsFilename: "Jawher and Farah Mariage.ics"
