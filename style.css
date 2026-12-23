@@ -676,6 +676,40 @@ a:focus-visible,
   margin-top: 0.35em;
 }
 
+.quote-reaction {
+  display: block;
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.reaction-note {
+  display: block;
+  margin-top: 0.65rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.72em;
+  line-height: 1.35;
+  color: var(--ink-soft);
+  animation: revealNote 0.35s var(--ease) both;
+}
+
+@keyframes revealNote {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* ---------- Close ---------- */
 
 .close {
@@ -704,6 +738,13 @@ a:focus-visible,
 }
 
 .close__names {
+  display: block;
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
   margin-top: 1.45rem;
   font-family: var(--serif);
   font-weight: 500;
@@ -718,6 +759,12 @@ a:focus-visible,
   font-weight: 400;
   font-size: 0.64em;
   color: var(--gold-deep);
+}
+
+.close__note {
+  max-width: 24rem;
+  margin-inline: auto;
+  font-size: 1.05rem;
 }
 
 .close__meta {

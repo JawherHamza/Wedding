@@ -242,3 +242,18 @@ if (venueSection && "IntersectionObserver" in window) {
 initCalendar();
 initCountdown();
 initReveal();
+
+function setupReveal(buttonId, noteId) {
+  const button = document.getElementById(buttonId);
+  const note = document.getElementById(noteId);
+  if (!button || !note) return;
+
+  button.addEventListener("click", () => {
+    const isOpen = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!isOpen));
+    note.hidden = isOpen;
+  });
+}
+
+setupReveal("quote-reaction", "quote-note");
+setupReveal("footer-signature", "footer-note");
