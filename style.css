@@ -558,6 +558,37 @@ a:focus-visible,
 
 /* ---------- Date ---------- */
 
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: min(100% - 2.5rem, 38rem);
+  margin: 0 auto clamp(1.35rem, 3vw, 2.25rem);
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+  line-height: 1;
+  color: var(--gold-deep);
+  text-align: center;
+}
+
+.section-heading::before,
+.section-heading::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.section-heading span {
+  white-space: nowrap;
+}
+
+.section-heading--vow {
+  margin-bottom: 1.15rem;
+  color: var(--ink-soft);
+}
+
 .when {
   padding-bottom: clamp(4.5rem, 9vw, 7.5rem);
 }
@@ -732,6 +763,12 @@ a:focus-visible,
 .venue-card:focus-visible {
   background: rgba(216, 197, 165, 0.18);
   border-color: var(--gold-deep);
+}
+
+.venue-copy .section-heading {
+  width: 100%;
+  margin: 0 0 1.25rem;
+  text-align: center;
 }
 
 .venue-name {
