@@ -21,6 +21,16 @@ DTEND;TZID=Africa/Tunis:20270622T203000
 SUMMARY:Mariage de Jawher & Farah
 LOCATION:Dar Bouraoui Carthage – Espace Malaga
 DESCRIPTION:Célébration du mariage de Jawher & Farah.
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Rappel : mariage de Jawher & Farah demain.
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Rappel : mariage de Jawher & Farah dans une heure.
+END:VALARM
 STATUS:CONFIRMED
 SEQUENCE:0
 END:VEVENT
