@@ -7,10 +7,10 @@
 const WEDDING = Object.freeze({
   title: "Mariage de Jawher & Farah",
   description: "Célébration du mariage de Jawher & Farah.",
-  venue: "Dar Bouraou Carthage – Espace Secret Garden",
-  mapsQuery: "Dar Bouraou Carthage Espace Secret Garden Tunisia",
-  startLocal: "2027-06-18T17:30:00",
-  endLocal: "2027-06-18T20:30:00",
+  venue: "Dar Bouraoui Carthage – Espace Malaga",
+  mapsQuery: "Dar Bouraoui Carthage Espace Malaga Tunisia",
+  startLocal: "2027-06-22T17:30:00",
+  endLocal: "2027-06-22T20:30:00",
   timeZone: "Africa/Tunis",
   utcOffset: "+01:00",
   icsFilename: "Jawher and Farah Mariage.ics"
@@ -178,20 +178,20 @@ const translations = {
     scrollHint: "Scroll to continue", scrollHintAria: "Scroll to continue",
     kickerPeople: "two people", kickerDate: "one date", kickerPlace: "one place", kickerPromise: "one promise",
     invite: "have the pleasure of inviting you to celebrate their marriage",
-    friday: "Friday", june: "June", time: "17:30 · Tunis time", addCalendar: "Add to calendar",
+    tuesday: "Tuesday", june: "June", time: "17:30 · Tunis time", addCalendar: "Add to calendar",
     sectionDate: "The date", sectionPlace: "The place", sectionPromise: "The promise",
     venueCta: "Discover the place and the route",
-    closeMeta: "June 18, 2027 · Carthage, Tunisia", hey: "Hey", dear: "Dear"
+    closeMeta: "June 22, 2027 · Carthage, Tunisia", hey: "Hey", dear: "Dear"
   },
   fr: {
     open: "Touchez pour ouvrir", mute: "Couper", unmute: "Rétablir",
     scrollHint: "Défiler pour continuer", scrollHintAria: "Défiler pour continuer",
     kickerPeople: "deux personnes", kickerDate: "une date", kickerPlace: "un lieu", kickerPromise: "une promesse",
     invite: "ont le plaisir de vous inviter à célébrer leur mariage",
-    friday: "Vendredi", june: "Juin", time: "17:30 · Heure de Tunis", addCalendar: "Ajouter au calendrier",
+    tuesday: "Mardi", june: "Juin", time: "17:30 · Heure de Tunis", addCalendar: "Ajouter au calendrier",
     sectionDate: "La date", sectionPlace: "Le lieu", sectionPromise: "La promesse",
     venueCta: "Découvrir le lieu et l’itinéraire",
-    closeMeta: "18 juin 2027 · Carthage, Tunisie", hey: "Salut", dear: "Cher/Chère"
+    closeMeta: "22 juin 2027 · Carthage, Tunisie", hey: "Salut", dear: "Cher/Chère"
   },
 };
 
@@ -342,7 +342,7 @@ function bindVowTriggers() {
 bindVowTriggers();
 
 const today = new Date();
-if (today.getFullYear() === 2027 && today.getMonth() === 5 && today.getDate() === 18) {
+if (today.getFullYear() === 2027 && today.getMonth() === 5 && today.getDate() === 22) {
   const closeMeta = document.querySelector(".close__meta");
   if (closeMeta) closeMeta.textContent = "Today is the day.";
 
