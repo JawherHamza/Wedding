@@ -22,6 +22,11 @@ SUMMARY:Mariage de Jawher & Farah
 LOCATION:Dar Bouraoui Carthage – Espace Malaga
 DESCRIPTION:Célébration du mariage de Jawher & Farah.
 BEGIN:VALARM
+TRIGGER:-P1W
+ACTION:DISPLAY
+DESCRIPTION:Rappel : mariage de Jawher & Farah dans une semaine.
+END:VALARM
+BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
 DESCRIPTION:Rappel : mariage de Jawher & Farah demain.
