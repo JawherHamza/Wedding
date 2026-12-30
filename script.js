@@ -178,7 +178,7 @@ const translations = {
     scrollHint: "Scroll to continue", scrollHintAria: "Scroll to continue",
     kickerPeople: "two people", kickerDate: "one date", kickerPlace: "one place", kickerPromise: "one promise",
     invite: "have the pleasure of inviting you to celebrate their marriage",
-    tuesday: "Tuesday", june: "June", time: "17:30 · Tunis time", addCalendar: "Add to calendar",
+    tuesday: "Tuesday", june: "June", time: "17:30", addCalendar: "Add to calendar",
     sectionDate: "The date", sectionPlace: "The place", sectionPromise: "The promise",
     venueCta: "Discover the place and the route",
     closeMeta: "June 22, 2027 · Carthage, Tunisia", hey: "Hey", dear: "Dear"
@@ -188,7 +188,7 @@ const translations = {
     scrollHint: "Défiler pour continuer", scrollHintAria: "Défiler pour continuer",
     kickerPeople: "deux personnes", kickerDate: "une date", kickerPlace: "un lieu", kickerPromise: "une promesse",
     invite: "ont le plaisir de vous inviter à célébrer leur mariage",
-    tuesday: "Mardi", june: "Juin", time: "17:30 · Heure de Tunis", addCalendar: "Ajouter au calendrier",
+    tuesday: "Mardi", june: "Juin", time: "17:30", addCalendar: "Ajouter au calendrier",
     sectionDate: "La date", sectionPlace: "Le lieu", sectionPromise: "La promesse",
     venueCta: "Découvrir le lieu et l’itinéraire",
     closeMeta: "22 juin 2027 · Carthage, Tunisie", hey: "Salut", dear: "Cher/Chère"

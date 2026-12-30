@@ -480,23 +480,29 @@ a:focus-visible,
 }
 
 .savethedate time {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 7.25rem;
+  min-height: 2.75rem;
+  padding: 0.3rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background-color: rgba(216, 197, 165, 0.16);
+  color: var(--gold-deep);
   font-family: var(--serif);
   font-weight: 500;
-  font-size: clamp(1.32rem, 2.4vw, 1.8rem);
-  letter-spacing: 0.015em;
-  line-height: 1.2;
-  padding-bottom: 0.32rem;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-repeat: no-repeat;
-  background-position: center 100%;
-  background-size: 42% 1px;
-  transition: background-size 0.55s var(--ease), letter-spacing 0.55s var(--ease);
+  font-size: clamp(1.5rem, 2.8vw, 1.85rem);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease), transform 0.35s var(--ease);
 }
 
 .savethedate:hover time,
 .savethedate:focus-visible time {
-  background-size: 100% 1px;
-  letter-spacing: 0.035em;
+  background-color: rgba(216, 197, 165, 0.34);
+  border-color: var(--gold-deep);
+  transform: translateY(-1px);
 }
 
 .savethedate__hint {
